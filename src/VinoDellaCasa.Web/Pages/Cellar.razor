@@ -472,7 +472,18 @@ else
 
     private async Task DeleteAsync(Bottle b)
     {
-        var ok = await Js.InvokeAsync<bool>("confirm", $"Supprimer « {b.Name} » ? Cette action est définitive.");
+        bool ok;
+        try
+        {
+            ok = await Js.InvokeAsync<bool>("confirm", $"Supprimer « {b.Name} » ? Cette action est définitive.");
+        }
+        catch (JSException)
+        {
+            // Échec sûr : interop JS indisponible (erreur JS, circuit coupé) → aucune suppression.
+            Flash("Suppression annulée : la confirmation n'a pas pu s'afficher.", error: true);
+            return;
+        }
+
         if (!ok)
         {
             return;
