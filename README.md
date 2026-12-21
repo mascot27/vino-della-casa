@@ -78,7 +78,11 @@ Example Cursor MCP config (no secrets — replace the absolute path):
   "mcpServers": {
     "vino-della-casa": {
       "command": "dotnet",
-      "args": ["run", "--project", "/ABS/PATH/TO/vino-della-casa/src/VinoDellaCasa.Mcp"]
+      "args": [
+        "run",
+        "--project",
+        "/ABS/PATH/TO/vino-della-casa/src/VinoDellaCasa.Mcp"
+      ]
     }
   }
 }
